@@ -382,7 +382,7 @@ pkgs(){
         choice=$(gum choose "Desktop with Plasma (default)" "Desktop with Hyprland" "Desktop with Xfce" "Desktop with LXQt" "Command line" "Minimal" "Help" --header="Choose a set of packages:")
         case $choice in
             "Desktop with Plasma (default)")
-                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware pavucontrol"
+                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware pavucontrol"
                 profile="Desktop (Plasma)"
                 loop=0
                 ;;
@@ -392,17 +392,17 @@ pkgs(){
                 loop=0
                 ;;
             "Desktop with Xfce")
-                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop xfce4 xfce4-goodies xdg-user-dirs gparted plymouth thunar gvfs discover packagekit packagekit-qt6 vlc vlc-plugins-all iwd git nano ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools pulseaudio pavucontrol man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop xfce4 xfce4-goodies xdg-user-dirs gparted plymouth thunar gvfs discover packagekit packagekit-qt6 vlc vlc-plugins-all iwd git nano ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools pulseaudio pavucontrol man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
                 profile="Desktop (Xfce)"
                 loop=0
                 ;;
             "Desktop with LXQt")
-                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth thunar gvfs discover packagekit packagekit-qt6 lxqt vlc vlc-plugins-all iwd git nano kate ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+                pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth thunar gvfs discover packagekit packagekit-qt6 lxqt vlc vlc-plugins-all iwd git nano kate ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
                 profile="Desktop (LXQt)"
                 loop=0
                 ;;
             "Command line")
-                pkglist="base linux linux-firmware linux-headers screenfetch fastfetch tree htop plymouth iwd python git nano dialog limine sudo efibootmgr networkmanager base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+                pkglist="base linux linux-firmware linux-headers screenfetch fastfetch tree htop plymouth iwd python git nano dialog limine sudo efibootmgr networkmanager base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
                 profile="Command line"
                 loop=0
                 ;;
@@ -611,27 +611,55 @@ pkgs(){
                 ;;
             2)
                 clear
-                choice=$(gum choose "Firefox (default)" "Brave" "Vivaldi" "Zen Browser" "Helium Browser" "Mullvad Browser" "None" --header="Choose a web browser:")
+                choice=$(gum choose "Firefox (default)" "LibreWolf" "Waterfox" "Floorp" "Midori" "Zen Browser" "Thorium" "Ungoogled Chromium" "Helium Browser" "Brave" "Vivaldi" "Tor Browser" "Mullvad Browser" "None" --header="Choose a web browser:")
                 case $choice in
                     "Firefox (default)")
                         browser="Firefox"
                         browserpkg="firefox firefox-i18n-uk firefox-ublock-origin"
                         ;;
-                    "Brave")
-                        browser="Brave"
-                        browserpkg="brave-bin"
+                    "LibreWolf")
+                        browser="LibreWolf"
+                        browserpkg="librewolf firefox-ublock-origin"
                         ;;
-                    "Vivaldi")
-                        browser="Vivaldi"
-                        browserpkg="vivaldi"
+                    "Waterfox")
+                        browser="Waterfox"
+                        browserpkg="waterfox-bin firefox-ublock-origin"
+                        ;;
+                    "Floorp")
+                        browser="Floorp"
+                        browserpkg="floorp-bin firefox-ublock-origin"
+                        ;;
+                    "Midori")
+                        browser="Midori"
+                        browserpkg="midori-bin firefox-ublock-origin"
                         ;;
                     "Zen Browser")
                         browser="Zen Browser"
                         browserpkg="zen-browser-bin firefox-ublock-origin"
                         ;;
+                    "Thorium")
+                        browser="Thorium"
+                        browserpkg="thorium-browser-bin ublock-origin"
+                        ;;
+                    "Ungoogled Chromium")
+                        browser="Ungoogled Chromium"
+                        browserpkg="ungoogled-chromium-bin ublock-origin"
+                        ;;
                     "Helium Browser")
                         browser="Helium Browser"
-                        browserpkg="helium-browser-bin"
+                        browserpkg="helium-browser-bin ublock-origin"
+                        ;;
+                    "Brave")
+                        browser="Brave"
+                        browserpkg="brave-bin ublock-origin"
+                        ;;
+                    "Vivaldi")
+                        browser="Vivaldi"
+                        browserpkg="vivaldi ublock-origin"
+                        ;;
+                    "Tor Browser")
+                        browser="Tor Browser"
+                        browserpkg="tor-browser-bin firefox-ublock-origin"
                         ;;
                     "Mullvad Browser")
                         browser="Mullvad Browser"
@@ -1048,20 +1076,20 @@ quickins(){
     insmode=$1
     case $insmode in
         "Desktop")
-            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
             profile="Desktop (Plasma)"
             ;;
         "Gaming")
-            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth dolphin discover packagekit packagekit-qt6 plasma sddm vlc vlc-plugins-all iwd git nano kate ark konsole dialog limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools power-profiles-daemon man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
             profile="Desktop (Plasma)"
             ;;
         "Security")
-            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop xfce4 xfce4-goodies xdg-user-dirs gparted plymouth thunar gvfs discover packagekit packagekit-qt6 vlc vlc-plugins-all iwd git nano ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools pulseaudio pavucontrol man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop xfce4 xfce4-goodies xdg-user-dirs gparted plymouth thunar gvfs discover packagekit packagekit-qt6 vlc vlc-plugins-all iwd git nano ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools pulseaudio pavucontrol man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
             profile="Desktop (Xfce)"
             loop=0
             ;;
         "Lightweight")
-            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth thunar gvfs discover packagekit packagekit-qt6 lxqt vlc vlc-plugins-all iwd git nano kate ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel blueman btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
+            pkglist="base linux linux-firmware linux-headers filelight flatpak screenfetch fastfetch tree htop btop partitionmanager plymouth thunar gvfs discover packagekit packagekit-qt6 lxqt vlc vlc-plugins-all iwd git nano kate ark dialog lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings limine sudo efibootmgr networkmanager network-manager-applet base-devel btrfs-progs dosfstools e2fsprogs xfsprogs f2fs-tools man-db man-pages sl wget bash-completion fwupd fd parallel pipewire-alsa sof-firmware"
             profile="Desktop (LXQt)"
             loop=0
             ;;
@@ -1580,23 +1608,46 @@ echo "if [[ \$? != 0 ]]; then" >> jdai-efi-2.sh
 echo "    exit 1" >> jdai-efi-2.sh
 echo "fi" >> jdai-efi-2.sh
 
-cat >> jdai-usr.sh << "EOF"
+cat >> jdai-usr.sh << EOF
 # Clone and build yay
+yaystatus=0
 echolr "\e[36m" "Installing yay..." "" "Synchronising package databases"
 sudo pacman -Syy &>> ~/jdae.log
 tput cuu 1
 echolr "\e[36m" "Installing yay..." "" "Cloning AUR repo"
-git clone https://aur.archlinux.org/yay-bin.git &>> ~/jdae.log
-cd yay-bin
-tput cuu 1
-echolr "\e[36m" "Installing yay..." "" "Building package"
-makepkg -si --noconfirm &>> ~/jdae.log
-cd ..
-tput cuu 1
-echolr "\e[36m" "Installing yay..." "" "Cleaning up"
-rm -rvf yay-bin &>> ~/jdae.log
-tput cuu 1
-echolr "\e[36m" "Installing yay..." "\e[32m" "Done"
+git clone https://aur.archlinux.org/yay-bin.git &>> ~/jdae.log || {
+        yaystatus=1
+        tput cuu 1
+        echolr "\e[36m" "Installing yay..." "\e[31m" "Failed to clone repo, skipping"
+    }
+EOF
+echo "if [[ \$yaystatus == 0 ]]; then" >> jdai-usr.sh
+cat >> jdai-usr.sh << EOF
+    cd yay-bin
+    tput cuu 1
+    echolr "\e[36m" "Installing yay..." "" "Building package"
+    makepkg -si --noconfirm &>> ~/jdae.log || {
+        yaystatus=1
+        tput cuu 1
+        echolr "\e[36m" "Installing yay..." "\e[31m" "Failed to build package, skipping"
+    }
+fi
+EOF
+echo "if [[ \$yaystatus == 0 ]]; then" >> jdai-usr.sh
+cat >> jdai-usr.sh << EOF
+    cd ..
+    tput cuu 1
+    echolr "\e[36m" "Installing yay..." "" "Cleaning up"
+    rm -rvf yay-bin &>> ~/jdae.log
+    tput cuu 1
+    echolr "\e[36m" "Installing yay..." "\e[32m" "Done"
+else
+    echo -e "\e[33m""WARNING: yay has failed to install!"
+    echo -e "\e[33m""This is usually due to a firewall or filter blocking the AUR."
+    echo -e "\e[33m""Address to whitelist: aur.archlinux.org"
+    echo -e "\e[33m""Any selected extra packages will NOT be installed!"
+    echo -e "\e[33m""You can press Ctrl+C to cancel the installation at any time."
+fi
 # Install chaotic-aur
 caurstatus=0
 echolr "\e[36m" "Installing chaotic-aur..." "" "Retrieving key"
@@ -1650,13 +1701,14 @@ cat >> jdai-usr.sh << EOF
     echolr "\e[36m" "Installing chaotic-aur..." "\e[32m" "Done"
 else
     echo -e "\e[33m""WARNING: chaotic-aur has failed to install!"
-    echo -e "\e[33m""This is usually due to a firewall or filter blocking the address."
+    echo -e "\e[33m""This is usually due to a firewall or filter blocking the key server."
+    echo -e "\e[33m""Addresses to whitelist: keyserver.ubuntu.com and cdn-mirror.chaotic.cx"
     echo -e "\e[33m""Some program installations may fail or take much longer!"
     echo -e "\e[33m""You can press Ctrl+C to cancel the installation at any time."
 fi
 # Install an alternative kernel if selected
 EOF
-echo "if [[ $kernel != \"linux\" ]]; then" >> jdai-usr.sh
+echo "if [[ $kernel != \"linux\" && \$yaystatus == 0 ]]; then" >> jdai-usr.sh
 echo "    echolr \"\e[36m\" \"Installing $kernel kernel...\" \"\" \"In progress\"" >> jdai-usr.sh
 echo "    yay -S --noconfirm $kernel $kernel-headers  2>&1 | while IFS= read -r line; do" >> jdai-usr.sh
 echo "    echo \"\$line\" >> ~/jdae.log" >> jdai-usr.sh

@@ -78,6 +78,11 @@ if [[ $(tty) == "/dev/tty1" ]]; then
     echo ""
 fi
 EOF
+cat > airootfs/etc/motd << EOF
+
+The command "jdae.sh" can be used to start the installer manually.
+
+EOF
 cd ..
 echo -e '\e[34m'"[INFO]" '\e(B\e[m'"Building image (should take 20-30 minutes)..."
 case $verbose in
